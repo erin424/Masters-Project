@@ -22,7 +22,7 @@ import emcee
 import corner
 import math
 
-PLOT_PATH = "/nvme/scratch/work/econnick/plots/Schechter_corner_plots"
+PLOT_PATH = "/raid/scratch/work/alberttg/Masters_project/Plots/Schechter_corner_plots"
 
 
 def weighted_reduced_chi_squared(y_obs, y_err_low, y_err_high, y_model, n_params,
@@ -385,8 +385,11 @@ def fit_smf_mcmc_schechter(corner_path, x_in, y_in, x_err=None, y_err=None, x_pi
     print(rf"Reduced chi squared = {red_chi2:.3f}")
 
     results = {
+        "alpha_samples": alpha_samples,
         "alpha_median": alpha_med,
+        "mstar_samples": mstar_samples,
         "mstar_median": mstar_med,
+        "phistar_samples": phistar_samples, 
         "phistar_median": phistar_med,
         "lower_bound": lower_bound,
         "med_bound": med_bound,
